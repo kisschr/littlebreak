@@ -37,6 +37,9 @@ class MemoryDefinition extends GameDefinition {
   Widget build(BuildContext context, GameSession session) => MemoryGame(session: session);
 }
 
+/// Space between two cards.
+const double _gap = 8;
+
 /// Picture symbols for the cards. Themed sets for special days come first.
 const _symbols = <IconData>[
   Icons.eco,
@@ -148,34 +151,39 @@ class _MemoryGameState extends State<MemoryGame> {
       children: [
         GameBoard(
           padding: const EdgeInsets.all(12),
-          child: AspectRatio(
-            aspectRatio: columns / rows,
-            child: GridView.builder(
-              physics: const NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.zero,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
-              ),
-              itemCount: cards.length,
-              itemBuilder: (context, i) {
-                final faceUp = matched.contains(i) || open.contains(i);
-                return Semantics(
-                  button: true,
-                  label: faceUp ? l.memoryCardOpen(i + 1) : l.memoryCardClosed(i + 1),
-                  child: GestureDetector(
-                    onTap: () => _tap(i),
-                    child: _FlipCard(
-                      faceUp: faceUp,
-                      matched: matched.contains(i),
-                      icon: symbols[cards[i]],
-                      color: colors[cards[i] % colors.length],
-                      back: palette.accent,
+          // Square cards plus the gaps between them. An AspectRatio of
+          // columns / rows left the last row a few points short, so it was
+          // cut off on the 3×4 and 4×6 boards.
+          child: LayoutBuilder(
+            builder: (context, constraints) => SizedBox(
+              height: (constraints.maxWidth - _gap * (columns - 1)) / columns * rows + _gap * (rows - 1),
+              child: GridView.builder(
+                physics: const NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  mainAxisSpacing: _gap,
+                  crossAxisSpacing: _gap,
+                ),
+                itemCount: cards.length,
+                itemBuilder: (context, i) {
+                  final faceUp = matched.contains(i) || open.contains(i);
+                  return Semantics(
+                    button: true,
+                    label: faceUp ? l.memoryCardOpen(i + 1) : l.memoryCardClosed(i + 1),
+                    child: GestureDetector(
+                      onTap: () => _tap(i),
+                      child: _FlipCard(
+                        faceUp: faceUp,
+                        matched: matched.contains(i),
+                        icon: symbols[cards[i]],
+                        color: colors[cards[i] % colors.length],
+                        back: palette.accent,
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
         ),

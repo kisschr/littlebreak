@@ -286,11 +286,11 @@ class _Toolbar extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: KpText.label(palette.inkSoft, size: 13),
+                  // Long names ("Buchstabensalat · Fortgeschritten") shrink a
+                  // little instead of being cut off.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(title, maxLines: 1, style: KpText.label(palette.inkSoft, size: 13)),
                   ),
                   if (showTimer)
                     Text(

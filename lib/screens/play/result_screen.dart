@@ -15,6 +15,7 @@ import '../../games/game_framework.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../l10n/texts.dart';
 import '../../widgets/ads.dart';
+import '../kids/parental_gate.dart';
 import '../premium_sheet.dart';
 import '../reminder_settings.dart';
 import 'game_screen.dart';
@@ -56,6 +57,13 @@ class ResultScreen extends StatelessWidget {
       if (record?.levels[d] == null) return d;
     }
     return null;
+  }
+
+  /// Kids reach sharing (which leaves the app) and reminder settings only
+  /// through the parental gate, like the premium sheet.
+  Future<void> _behindGate(BuildContext context, bool kid, VoidCallback action) async {
+    if (kid && !await ParentalGate.ask(context)) return;
+    if (context.mounted) action();
   }
 
   void _share(BuildContext context) {
@@ -174,7 +182,10 @@ class ResultScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Builder(
-                      builder: (context) => _ShareButton(label: l.share, onTap: () => _share(context)),
+                      builder: (context) => _ShareButton(
+                        label: l.share,
+                        onTap: () => _behindGate(context, kid, () => _share(context)),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -200,7 +211,7 @@ class ResultScreen extends StatelessWidget {
               KpGlassCard(
                 radius: 22,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                onTap: () => showReminderSettings(context),
+                onTap: () => _behindGate(context, kid, () => showReminderSettings(context)),
                 semanticLabel: l.tomorrowWaits(l.categoryName(tomorrow.type.category)),
                 child: Row(
                   children: [

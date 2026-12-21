@@ -330,13 +330,17 @@ class KpPrimaryButton extends StatelessWidget {
             ),
             const SizedBox(width: 10),
           ],
+          // A long label ("Fortgeschritten?" in a half-width button)
+          // shrinks to fit instead of being cut off.
           Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: KpText.title(Colors.white, size: fontSize),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: KpText.title(Colors.white, size: fontSize),
+              ),
             ),
           ),
         ],

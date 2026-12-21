@@ -1095,5 +1095,27 @@
   "trueOrFalse": "Wahr oder falsch?",
   "answerTrue": "Wahr",
   "answerFalse": "Falsch",
-  "timeUp": "Zeit um!"
+  "timeUp": "Zeit um!",
+  "nonogramRowClue": "Zeilenhinweis {row}: {clue}",
+  "@nonogramRowClue": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "clue": {
+        "type": "String"
+      }
+    }
+  },
+  "nonogramColumnClue": "Spaltenhinweis {column}: {clue}",
+  "@nonogramColumnClue": {
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "clue": {
+        "type": "String"
+      }
+    }
+  }
 }

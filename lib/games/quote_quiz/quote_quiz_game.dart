@@ -62,6 +62,12 @@ class _QuoteQuizGameState extends State<QuoteQuizGame> {
     widget.session.quotes.refresh(widget.session.languageCode);
   }
 
+  /// Questions the lower levels of the day already asked (besides the day's
+  /// own question), so each level brings new quotes.
+  static int _skipFor(Difficulty d) => [
+        for (final lower in Difficulty.values.takeWhile((l) => l != d)) QuoteQuizDefinition.layout(lower).$1 - 1,
+      ].fold(0, (a, b) => a + b);
+
   void _build() {
     final s = widget.session;
     final (count, answers) = QuoteQuizDefinition.layout(s.difficulty);
@@ -69,7 +75,7 @@ class _QuoteQuizGameState extends State<QuoteQuizGame> {
     final pool = s.quotes.authorPool(s.languageCode, bundled);
     final random = s.random();
     questions = s.quotes
-        .questionsFor(date: s.plan.date, lang: s.languageCode, count: count, bundled: bundled)
+        .questionsFor(date: s.plan.date, lang: s.languageCode, count: count, bundled: bundled, skip: _skipFor(s.difficulty))
         .map((q) => q.withAnswerCount(answers, pool, random))
         .toList();
   }

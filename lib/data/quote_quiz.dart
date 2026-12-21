@@ -216,11 +216,15 @@ class QuoteQuizRepository {
   /// Questions for one day's QuizQuiz: the question of that date first, then
   /// the most recent earlier ones, then bundled questions as filler. Future
   /// questions are never shown before their date.
+  ///
+  /// [skip] leaves out that many questions after the first, so the levels of
+  /// one day ask different quotes; all of them keep the day's own question.
   List<QuoteQuestion> questionsFor({
     required DateTime date,
     required String lang,
     required int count,
     required List<Map<String, Object?>> bundled,
+    int skip = 0,
   }) {
     final day = dayOnly(date);
     final fromApi = cached(lang)
@@ -235,13 +239,20 @@ class QuoteQuizRepository {
     final fallback = random.shuffle(
       bundled.map(QuoteQuestion.fromApi).whereType<QuoteQuestion>().toList(),
     );
-    final result = <QuoteQuestion>[];
+    final unique = <QuoteQuestion>[];
     final seenQuotes = <String>{};
     for (final q in [...fromApi, ...fallback]) {
-      if (result.length >= count) break;
-      if (seenQuotes.add(q.quote)) result.add(q);
+      if (seenQuotes.add(q.quote)) unique.add(q);
     }
-    return result;
+    if (unique.isEmpty) return [];
+    final rest = unique.skip(1).toList();
+    // Too few questions for the skip: wrap around rather than come up short.
+    final start = rest.isEmpty ? 0 : skip % rest.length;
+    return [
+      unique.first,
+      ...rest.skip(start),
+      ...rest.take(start),
+    ].take(count).toList();
   }
 
   /// All author names known locally, used for extra answer options.

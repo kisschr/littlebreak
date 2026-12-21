@@ -182,9 +182,14 @@ class _NonogramGameState extends State<NonogramGame> {
                       SizedBox(
                         width: cell,
                         height: clueH,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [for (final v in puzzle.colClues[c]) Text('$v', style: clueStyle)],
+                        child: Semantics(
+                          container: true,
+                          label: l.nonogramColumnClue(c + 1, puzzle.colClues[c].join(' ')),
+                          excludeSemantics: true,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [for (final v in puzzle.colClues[c]) Text('$v', style: clueStyle)],
+                          ),
                         ),
                       ),
                   ],
@@ -197,7 +202,12 @@ class _NonogramGameState extends State<NonogramGame> {
                         height: cell,
                         child: Padding(
                           padding: const EdgeInsets.only(right: 6),
-                          child: Text(puzzle.rowClues[r].join(' '), textAlign: TextAlign.right, style: clueStyle),
+                          child: Semantics(
+                            container: true,
+                            label: l.nonogramRowClue(r + 1, puzzle.rowClues[r].join(' ')),
+                            excludeSemantics: true,
+                            child: Text(puzzle.rowClues[r].join(' '), textAlign: TextAlign.right, style: clueStyle),
+                          ),
                         ),
                       ),
                       for (var c = 0; c < n; c++) _cell(r * n + c, cell, palette, l),
