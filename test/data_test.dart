@@ -116,6 +116,20 @@ void main() {
       expect(questions.map((q) => q.quote), isNot(contains('Morgen')));
       expect(questions.length, 4);
     });
+
+    test('levels of one day share only the day question', () async {
+      final repo = QuoteQuizRepository(api: QuoteQuizApi(client: MockClient((_) async => http.Response('[]', 500))), store: await _store());
+      final bundled = [for (var i = 0; i < 12; i++) _item('q$i', 'Zitat $i')];
+      List<String> level(int count, int skip) => repo
+          .questionsFor(date: DateTime(2026, 10, 15), lang: 'de', count: count, bundled: bundled, skip: skip)
+          .map((q) => q.quote)
+          .toList();
+      final easy = level(3, 0), standard = level(5, 2), advanced = level(7, 6);
+      expect({easy.first, standard.first, advanced.first}.length, 1);
+      expect(easy.skip(1).toSet().intersection(standard.skip(1).toSet()), isEmpty);
+      expect(standard.skip(1).toSet().intersection(advanced.skip(1).toSet()), isEmpty);
+      expect(advanced.length, 7);
+    });
   });
 
   group('repositories', () {

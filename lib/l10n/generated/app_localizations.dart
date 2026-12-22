@@ -2581,6 +2581,18 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Zeit um!'**
   String get timeUp;
+
+  /// No description provided for @nonogramRowClue.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeilenhinweis {row}: {clue}'**
+  String nonogramRowClue(int row, String clue);
+
+  /// No description provided for @nonogramColumnClue.
+  ///
+  /// In de, this message translates to:
+  /// **'Spaltenhinweis {column}: {clue}'**
+  String nonogramColumnClue(int column, String clue);
 }
 
 class _AppLocalizationsDelegate

@@ -413,5 +413,7 @@
   "trueOrFalse": "True or false?",
   "answerTrue": "True",
   "answerFalse": "False",
-  "timeUp": "Time’s up!"
+  "timeUp": "Time’s up!",
+  "nonogramRowClue": "Row clue {row}: {clue}",
+  "nonogramColumnClue": "Column clue {column}: {clue}"
 }

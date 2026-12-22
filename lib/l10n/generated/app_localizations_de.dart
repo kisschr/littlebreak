@@ -1496,4 +1496,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get timeUp => 'Zeit um!';
+
+  @override
+  String nonogramRowClue(int row, String clue) {
+    return 'Zeilenhinweis $row: $clue';
+  }
+
+  @override
+  String nonogramColumnClue(int column, String clue) {
+    return 'Spaltenhinweis $column: $clue';
+  }
 }
